@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Projet CHP : Films minces - Contexte mathématique</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax Configuration -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                packages: {'[+]': ['ams']}
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --primary-color: #0f4c75;
+            --secondary-color: #3282b8;
+            --accent-color: #1b6ca8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        .header-content {
+            text-align: center;
+            padding: 20px 0 10px;
+            background: linear-gradient(135deg, #0f4c75 0%, #1b6ca8 100%);
+            color: white;
+        }
+        
+        .header-content h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            background-color: #f0f7ff;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .content-section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .content-section h3 {
+            color: var(--secondary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .content-section h4 {
+            color: var(--accent-color);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .math-block {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary-color);
+            text-align: center;
+            overflow-x: auto;
+        }
+        
+        .equation-number {
+            text-align: right;
+            color: #666;
+            font-style: italic;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+        
+        .definition-box {
+            background: #f0f7ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .definition-box h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+        }
+        
+        .variable-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .variable-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .variable-item strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .reference-card {
+            background: #fff8e1;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 40px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .reference-card h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+        
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px 20px 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+            }
+            
+            nav a {
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- EN-TÊTE AVEC LES ICÔNES EXACTEMENT COMME LA PAGE D'ACCUEIL -->
+<header>
+    <div class="header-content">
+        <h1>Projet CHP : Simulation numérique de films minces</h1>
+        <p class="subtitle">Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+    </div>
+    <nav>
+        <!-- MÊMES ICÔNES QUE LA PAGE D'ACCUEIL -->
+        <a href="index.html"><i class="fas fa-home"></i> Accueil</a>
+        <a href="contexte.html" class="active"><i class="fas fa-book"></i> Contexte</a>
+        <a href="methodes.html"><i class="fas fa-calculator"></i> Méthodes numériques</a>
+        <a href="resultats.html"><i class="fas fa-chart-line"></i> Résultats</a>
+        <a href="parallele.html"><i class="fas fa-microchip"></i> Parallélisation</a>
+        <a href="film.html"><i class="fas fa-water"></i> Application films minces</a>
+        <a href="conclusion.html"><i class="fas fa-flag-checkered"></i> Conclusion</a>
+        <a href="rapport.html"><i class="fas fa-file-pdf"></i> Rapport PDF</a>
+    </nav>
+</header>
+
+<main>
+    <div class="content-section">
+        <h2><i class="fas fa-calculator"></i> 2. Cadre mathématique général</h2>
+        
+        <div class="definition-box">
+            <h4><i class="fas fa-lightbulb"></i> Contexte physique</h4>
+            <p>
+                Les phénomènes physiques étudiés dans ce projet (écoulements de fluides, ondes de choc, 
+                films minces) partagent une structure mathématique commune : ils sont tous régis par des 
+                <strong>lois de conservation</strong>. Une loi de conservation exprime le principe physique 
+                fondamental selon lequel une quantité (masse, quantité de mouvement, énergie) ne peut être 
+                créée ni détruite, mais seulement transportée et éventuellement transformée par des termes sources.
+            </p>
+        </div>
+
+        <h3>2.1 Lois de conservation</h3>
+        
+        <p>
+            Considérons un domaine de contrôle $\Omega(t)$ de volume $V(t)$ et de frontière $\partial\Omega(t)$. 
+            La conservation d'une quantité physique $U$ s'exprime par le bilan intégral :
+        </p>
+
+        <div class="math-block">
+            \[
+            \frac{d}{dt} \int_{\Omega(t)} U \, dV + \int_{\partial\Omega(t)} \mathbf{F}(U) \cdot \mathbf{n} \, dS 
+            = \int_{\Omega(t)} S(U) \, dV
+            \]
+            <div class="equation-number">(1)</div>
+        </div>
+
+        <p>
+            où $\mathbf{F}(U)$ représente le flux de la quantité $U$ à travers la frontière (avec $\mathbf{n}$ 
+            la normale sortante), et $S(U)$ représente les termes sources (production ou destruction de $U$ 
+            à l'intérieur du domaine).
+        </p>
+
+        <p>
+            En appliquant le théorème de la divergence et en considérant un domaine fixe, on obtient 
+            la forme locale de la loi de conservation :
+        </p>
+
+        <div class="math-block">
+            \[
+            \frac{\partial U}{\partial t} + \nabla \cdot \mathbf{F}(U) = S(U)
+            \]
+            <div class="equation-number">(2)</div>
+        </div>
+
+        <p>
+            Dans le cas unidimensionnel qui nous intéresse principalement, cette équation se simplifie en :
+        </p>
+
+        <div class="math-block">
+            \[
+            \frac{\partial U}{\partial t} + \frac{\partial F(U)}{\partial x} = S(U)
+            \]
+            <div class="equation-number">(3)</div>
+        </div>
+
+        <p>
+            Pour des systèmes comportant $m$ quantités conservées, on a $U \in \mathbb{R}^m$ et 
+            $F : \mathbb{R}^m \to \mathbb{R}^m$. L'équation (3) devient alors un système de $m$ équations couplées.
+        </p>
+
+        <h3>2.2 Équations gouvernantes</h3>
+        
+        <p>
+            Nous considérons dans ce projet trois types de systèmes hyperboliques de complexité croissante.
+        </p>
+
+        <h4>2.2.1 Advection linéaire</h4>
+        
+        <div class="definition-box">
+            <h4><i class="fas fa-arrow-right"></i> Modèle le plus simple</h4>
+            <p>
+                Le cas le plus simple est l'équation d'advection linéaire, qui modélise le transport d'une 
+                quantité scalaire $u(x, t)$ à une vitesse constante $a$ :
+            </p>
+        </div>
+
+        <div class="math-block">
+            \[
+            \frac{\partial u}{\partial t} + a \frac{\partial u}{\partial x} = 0
+            \]
+            <div class="equation-number">(4)</div>
+        </div>
+
+        <p>
+            Cette équation admet une solution exacte : $u(x, t) = u_0(x - at)$, où $u_0$ est la condition 
+            initiale. Toute perturbation initiale est simplement transportée à la vitesse $a$ sans déformation. 
+            Ce cas test est fondamental pour vérifier l'ordre de convergence des schémas numériques.
+        </p>
+
+        <h4>2.2.2 Équations d'Euler 1D</h4>
+        
+        <div class="definition-box">
+            <h4><i class="fas fa-wind"></i> Écoulement compressible non-visqueux</h4>
+            <p>
+                Les équations d'Euler décrivent l'écoulement compressible non-visqueux d'un fluide. 
+                En dimension 1, elles s'écrivent sous forme conservative :
+            </p>
+        </div>
+
+        <div class="math-block">
+            \[
+            \frac{\partial}{\partial t} 
+            \begin{pmatrix}
+            \rho \\
+            \rho u \\
+            E
+            \end{pmatrix}
+            + \frac{\partial}{\partial x}
+            \begin{pmatrix}
+            \rho u \\
+            \rho u^2 + p \\
+            u(E + p)
+            \end{pmatrix}
+            = 
+            \begin{pmatrix}
+            0 \\
+            0 \\
+            0
+            \end{pmatrix}
+            \]
+            <div class="equation-number">(5)</div>
+        </div>
+
+        <div class="variable-list">
+            <div class="variable-item">
+                <strong>$\rho(x, t)$</strong>
+                <span>Masse volumique</span>
+            </div>
+            <div class="variable-item">
+                <strong>$u(x, t)$</strong>
+                <span>Vitesse</span>
+            </div>
+            <div class="variable-item">
+                <strong>$p(x, t)$</strong>
+                <span>Pression</span>
+            </div>
+            <div class="variable-item">
+                <strong>$E(x, t)$</strong>
+                <span>Énergie totale : $E = \rho e + \frac{1}{2}\rho u^2$</span>
+            </div>
+        </div>
+
+        <p>
+            Le système est fermé par une loi d'état. Pour un gaz parfait :
+        </p>
+
+        <div class="math-block">
+            \[
+            p = (\gamma - 1) \left( E - \frac{1}{2} \rho u^2 \right), \quad \text{avec } \gamma = 1.4
+            \]
+            <div class="equation-number">(6)</div>
+        </div>
+
+        <p>
+            Les équations d'Euler sont capables de développer des discontinuités (ondes de choc) 
+            même à partir de conditions initiales lisses, ce qui pose des défis numériques importants.
+        </p>
+
+        <h4>2.2.3 Modèle de Saint-Venant pour films minces</h4>
+        
+        <div class="definition-box">
+            <h4><i class="fas fa-water"></i> Écoulements de films minces</h4>
+            <p>
+                Les écoulements de films minces peuvent être modélisés par les équations de Saint-Venant 
+                (ou <em>shallow water</em>), qui résultent d'une intégration des équations de Navier-Stokes 
+                sur l'épaisseur du film. Les inconnues sont la hauteur du film $h(x, t)$ et la vitesse moyenne 
+                $u(x, t)$.
+            </p>
+        </div>
+
+        <div class="math-block">
+            \[
+            \begin{cases}
+            \displaystyle \frac{\partial h}{\partial t} + \frac{\partial (h u)}{\partial x} = 0, \\[10pt]
+            \displaystyle \frac{\partial (h u)}{\partial t} + \frac{\partial}{\partial x} \left( h u^2 + P(h) \right) 
+            = \mu \frac{\partial}{\partial x} \left( h \frac{\partial u}{\partial x} \right) + \sigma h \frac{\partial^3 h}{\partial x^3}
+            \end{cases}
+            \]
+            <div class="equation-number">(7)</div>
+        </div>
+
+        <div class="variable-list">
+            <div class="variable-item">
+                <strong>$h(x, t)$</strong>
+                <span>Hauteur du film</span>
+            </div>
+            <div class="variable-item">
+                <strong>$u(x, t)$</strong>
+                <span>Vitesse moyenne dans l'épaisseur</span>
+            </div>
+            <div class="variable-item">
+                <strong>$P(h)$</strong>
+                <span>Terme de pression hydrostatique</span>
+            </div>
+            <div class="variable-item">
+                <strong>$\mu$</strong>
+                <span>Coefficient de viscosité</span>
+            </div>
+            <div class="variable-item">
+                <strong>$\sigma$</strong>
+                <span>Coefficient de tension de surface</span>
+            </div>
+        </div>
+
+        <p>
+            La première équation exprime la <strong>conservation de la masse</strong>, tandis que la seconde exprime 
+            la <strong>conservation de la quantité de mouvement</strong>. Les termes de viscosité et de tension de surface 
+            au second membre sont cruciaux pour capturer la physique des films minces, mais ils introduisent 
+            des dérivées d'ordre supérieur qui peuvent poser des difficultés numériques.
+        </p>
+
+        <div class="definition-box">
+            <h4><i class="fas fa-sync-alt"></i> Reformulation hyperbolique</h4>
+            <p>
+                Pour traiter ces termes de manière hyperbolique, nous utiliserons une reformulation en système 
+                du premier ordre introduisant des variables auxiliaires, suivant l'approche de Dhaouadi et al. [1].
+            </p>
+        </div>
+    </div>
+
+    <div class="reference-card">
+        <h3><i class="fas fa-book"></i> Références</h3>
+        <p>
+            <strong>[1]</strong> F. Dhaouadi, S. Gavrilyuk, and J.-P. Vila. 
+            <em>Hyperbolic relaxation models for thin films down an inclined plane.</em> 
+            Applied Mathematics and Computation, 433:127378, 2022.
+        </p>
+        <p>
+            <strong>[2]</strong> E.F. Toro. <em>Riemann Solvers and Numerical Methods for Fluid Dynamics: 
+            A Practical Introduction.</em> Springer, 3rd edition, 2009.
+        </p>
+        <p>
+            <strong>[3]</strong> R.J. LeVeque. <em>Finite Volume Methods for Hyperbolic Problems.</em> 
+            Cambridge University Press, 2002.
+        </p>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Projet CHP : Films minces</h4>
+            <p>Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+            <p>2025–2026 | ENSEIRB-MATMECA, Bordeaux INP</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Liens rapides</h4>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="index.html" style="color: #ddd; text-decoration: none;"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="rapport.html" style="color: #ddd; text-decoration: none;"><i class="fas fa-file-pdf"></i> Rapport PDF</a></li>
+                <li><a href="https://github.com/ilyeshechmi/Projet_Calcul_Parallele" target="_blank" style="color: #ddd; text-decoration: none;"><i class="fab fa-github"></i> Code source</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p><i class="fas fa-envelope"></i> chp.projet@univ-exemple.fr</p>
+            <p><i class="fas fa-calendar"></i> Date de réalisation : Février 2026</p>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2025–2026 Projet CHP - Tous droits réservés</p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+</body>
+</html>
