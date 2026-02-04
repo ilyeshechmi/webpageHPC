@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Projet CHP : Films minces - Résultats numériques</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax Configuration -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                packages: {'[+]': ['ams']}
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --primary-color: #0f4c75;
+            --secondary-color: #3282b8;
+            --accent-color: #1b6ca8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        .header-content {
+            text-align: center;
+            padding: 20px 0 10px;
+            background: linear-gradient(135deg, #0f4c75 0%, #1b6ca8 100%);
+            color: white;
+        }
+        
+        .header-content h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            background-color: #f0f7ff;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .content-section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .content-section h3 {
+            color: var(--secondary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .content-section h4 {
+            color: var(--accent-color);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .result-box {
+            background: #f0f7ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .result-box h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+        }
+        
+        .math-block {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary-color);
+            text-align: center;
+            overflow-x: auto;
+        }
+        
+        .equation-number {
+            text-align: right;
+            color: #666;
+            font-style: italic;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+        
+        .convergence-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .convergence-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .convergence-table td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        
+        .convergence-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .convergence-table caption {
+            text-align: left;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .case-study {
+            background: #fff8e1;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .case-study h4 {
+            color: #856404;
+            margin-top: 0;
+        }
+        
+        .parameter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .parameter-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .parameter-item strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .summary-box {
+            background: linear-gradient(135deg, #e7f3ff 0%, #d1e7ff 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .summary-box h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        
+        .wave-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .wave-item {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .wave-item i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+        
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px 20px 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+            }
+            
+            nav a {
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .convergence-table {
+                font-size: 0.9em;
+            }
+            
+            .convergence-table th, .convergence-table td {
+                padding: 8px 10px;
+            }
+            
+            .wave-list {
+                flex-direction: column;
+            }
+            
+            .wave-item {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- EN-TÊTE AVEC LES ICÔNES EXACTEMENT COMME LA PAGE D'ACCUEIL -->
+<header>
+    <div class="header-content">
+        <h1>Projet CHP : Simulation numérique de films minces</h1>
+        <p class="subtitle">Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+    </div>
+    <nav>
+        <!-- MÊMES ICÔNES QUE LA PAGE D'ACCUEIL -->
+        <a href="index.html"><i class="fas fa-home"></i> Accueil</a>
+        <a href="contexte.html"><i class="fas fa-book"></i> Contexte</a>
+        <a href="methodes.html"><i class="fas fa-calculator"></i> Méthodes numériques</a>
+        <a href="resultats.html" class="active"><i class="fas fa-chart-line"></i> Résultats</a>
+        <a href="parallele.html"><i class="fas fa-microchip"></i> Parallélisation</a>
+        <a href="film.html"><i class="fas fa-water"></i> Application films minces</a>
+        <a href="conclusion.html"><i class="fas fa-flag-checkered"></i> Conclusion</a>
+        <a href="rapport.html"><i class="fas fa-file-pdf"></i> Rapport PDF</a>
+    </nav>
+</header>
+
+<main>
+    <div class="content-section">
+        <h2><i class="fas fa-chart-line"></i> 4. Validation numérique</h2>
+        
+        <div class="result-box">
+            <h4><i class="fas fa-check-circle"></i> Objectif de validation</h4>
+            <p>
+                Cette section présente les résultats de validation des schémas numériques implémentés sur 
+                deux types de problèmes : l'advection linéaire et les équations d'Euler 1D compressibles.
+                Ces validations permettent de vérifier la précision, la stabilité et la robustesse des 
+                méthodes avant leur application au modèle complexe des films minces.
+            </p>
+        </div>
+
+        <h3>4.1 Cas de l'advection linéaire</h3>
+
+        <h4>4.1.1 Configuration</h4>
+        
+        <p>
+            Nous considérons l'équation d'advection avec une vitesse $a = 1.0$ sur le domaine $[0, 10]$. 
+            Trois types de conditions initiales ont été testés :
+        </p>
+
+        <div class="parameter-grid">
+            <div class="parameter-item">
+                <strong>Gaussienne périodique</strong>
+                <span>$u_0(x) = \exp[-(x - x_c)^2]$ avec $x_c = 5$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Onde sinusoïdale</strong>
+                <span>$u_0(x) = 1 + \sin\left(\frac{2\pi x}{L}\right)$ avec $L = 10$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Créneau</strong>
+                <span>Fonction indicatrice d'un intervalle, pour tester la robustesse face aux discontinuités</span>
+            </div>
+        </div>
+
+        <p>
+            La solution exacte est donnée par $u(x, t) = u_0(x - at)$ pour tous ces cas. Les simulations 
+            sont effectuées jusqu'à un temps final $t = 1$ ou $t = 2$, correspondant à une ou deux périodes complètes.
+        </p>
+
+        <h4>4.1.2 Étude de convergence</h4>
+        
+        <p>
+            L'ordre de convergence d'un schéma numérique est évalué en calculant l'erreur entre la 
+            solution numérique et la solution exacte pour différentes résolutions de maillage.
+        </p>
+
+        <div class="result-box">
+            <h4><i class="fas fa-ruler"></i> Normes d'erreur</h4>
+            <p>Trois normes d'erreur normalisées sont utilisées :</p>
+            <div class="math-block" style="text-align: left; padding: 15px;">
+                \[
+                \begin{aligned}
+                \|e\|_{L^1} &= \frac{\sum_{i=1}^N \Delta x_i |u_i - u_i^{ex}|}{\sum_{i=1}^N \Delta x_i |u_i^{ex}|} \\[5pt]
+                \|e\|_{L^2} &= \sqrt{\frac{\sum_{i=1}^N \Delta x_i (u_i - u_i^{ex})^2}{\sum_{i=1}^N \Delta x_i (u_i^{ex})^2}} \\[5pt]
+                \|e\|_{L^\infty} &= \frac{\max_i |u_i - u_i^{ex}|}{\max_i |u_i^{ex}|}
+                \end{aligned}
+                \]
+            </div>
+        </div>
+
+        <p><strong>Ordre de convergence local :</strong></p>
+        <p>
+            Pour deux résolutions successives $\Delta x_1$ et $\Delta x_2 = \Delta x_1/2$, l'ordre de convergence local est 
+            estimé par :
+        </p>
+
+        <div class="math-block">
+            \[
+            p = \frac{\log(e_1/e_2)}{\log(\Delta x_1/\Delta x_2)} = \frac{\log(e_1/e_2)}{\log(2)}
+            \]
+            <div class="equation-number">(17)</div>
+        </div>
+
+        <p>Pour un schéma d'ordre $p$, on s'attend à $e \propto (\Delta x)^p$.</p>
+
+        <h4>Résultats pour le schéma de Rusanov</h4>
+        
+        <table class="convergence-table">
+            <caption>
+                Erreurs et ordres de convergence pour l'advection linéaire (Rusanov, Gaussienne périodique)
+            </caption>
+            <thead>
+                <tr>
+                    <th>$\Delta x$</th>
+                    <th>$\|e\|_{L^2}$</th>
+                    <th>$\|e\|_{L^\infty}$</th>
+                    <th>$p_{L^2}$</th>
+                    <th>$p_{L^\infty}$</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1.00</td><td>2.87E-01</td><td>2.42E-01</td><td>–</td><td>–</td></tr>
+                <tr><td>5.00E-01</td><td>1.41E-01</td><td>1.54E-01</td><td>1.02</td><td>0.65</td></tr>
+                <tr><td>2.50E-01</td><td>7.74E-02</td><td>8.72E-02</td><td>0.87</td><td>0.82</td></tr>
+                <tr><td>1.25E-01</td><td>4.08E-02</td><td>4.65E-02</td><td>0.92</td><td>0.91</td></tr>
+                <tr><td>6.25E-02</td><td>2.10E-02</td><td>2.41E-02</td><td>0.96</td><td>0.95</td></tr>
+                <tr><td>3.12E-02</td><td>1.06E-02</td><td>1.22E-02</td><td>0.98</td><td>0.97</td></tr>
+                <tr><td>1.56E-02</td><td>5.37E-03</td><td>6.19E-03</td><td>0.99</td><td>0.99</td></tr>
+            </tbody>
+        </table>
+
+        <div class="result-box">
+            <h4><i class="fas fa-chart-bar"></i> Interprétation</h4>
+            <p>
+                On observe que l'ordre de convergence converge vers $1$ lorsque le maillage est raffiné, 
+                ce qui confirme le comportement attendu pour un schéma de premier ordre. L'erreur est 
+                divisée par environ $2$ lorsqu'on divise $\Delta x$ par $2$, ce qui correspond à une 
+                convergence d'ordre $1$.
+            </p>
+        </div>
+
+        <h4>Résultats pour le schéma MUSCL-Hancock</h4>
+        
+        <div class="result-box">
+            <h4><i class="fas fa-arrow-up"></i> Performance du schéma d'ordre 2</h4>
+            <p>
+                Avec le schéma MUSCL-Hancock, l'ordre de convergence se stabilise autour de $2$ pour la norme $L^1$ 
+                (et proche de $1.5$ pour $L^2$), ce qui est cohérent avec un schéma de second ordre. L'erreur diminue 
+                d'un facteur proche de $4$ lorsqu'on divise $\Delta x$ par $2$. Le limiteur minmod peut légèrement 
+                dégrader l'ordre dans certaines régions, mais le gain en précision par rapport au schéma de Rusanov est 
+                significatif (réduction d'un facteur 10 à 100 selon la résolution).
+            </p>
+        </div>
+
+        <h3>4.2 Équations d'Euler 1D</h3>
+
+        <div class="case-study">
+            <h4><i class="fas fa-flask"></i> Cas de référence</h4>
+            <p>
+                Les équations d'Euler permettent de tester la capacité des schémas à capturer des phénomènes 
+                physiques complexes : ondes de choc, détentes, et discontinuités de contact.
+            </p>
+        </div>
+
+        <h4>4.2.1 Tube à choc de Sod</h4>
+        
+        <p>
+            Le test du tube à choc de Sod est un cas de référence pour valider les schémas numériques 
+            appliqués aux équations d'Euler. Il s'agit d'un problème de Riemann avec des états gauche 
+            et droite constants séparés par une discontinuité initiale.
+        </p>
+
+        <p><strong>Configuration :</strong></p>
+        <div class="parameter-grid">
+            <div class="parameter-item">
+                <strong>Domaine</strong>
+                <span>$x \in [0, 1]$, discontinuité en $x_0 = 0.5$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>État gauche</strong>
+                <span>$(\rho, u, p)_L = (1, 0, 1)$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>État droit</strong>
+                <span>$(\rho, u, p)_R = (0.125, 0, 0.1)$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Gaz parfait</strong>
+                <span>$\gamma = 1.4$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Temps final</strong>
+                <span>$t = 0.2$</span>
+            </div>
+        </div>
+
+        <p>
+            La solution exacte de ce problème de Riemann génère trois ondes caractéristiques :
+        </p>
+        
+        <div class="wave-list">
+            <div class="wave-item">
+                <i class="fas fa-wave-square"></i> <strong>Onde de détente</strong>
+                <div>Se propageant vers la gauche</div>
+            </div>
+            <div class="wave-item">
+                <i class="fas fa-exchange-alt"></i> <strong>Discontinuité de contact</strong>
+                <div>Interface entre les deux fluides</div>
+            </div>
+            <div class="wave-item">
+                <i class="fas fa-bolt"></i> <strong>Onde de choc</strong>
+                <div>Se propageant vers la droite</div>
+            </div>
+        </div>
+
+        <p>
+            <strong>Résultats :</strong> Le schéma de Rusanov capture correctement les trois ondes 
+            caractéristiques du problème. On observe cependant une certaine diffusion numérique, notamment 
+            au niveau de la discontinuité de contact, ce qui est attendu pour un schéma de premier ordre.
+        </p>
+
+        <h4>4.2.2 Onde périodique lisse</h4>
+        
+        <p>
+            Pour vérifier que les schémas atteignent bien leur ordre théorique en l'absence de chocs, 
+            nous considérons un cas test lisse avec solution exacte connue.
+        </p>
+
+        <p><strong>Configuration :</strong></p>
+        <div class="parameter-grid">
+            <div class="parameter-item">
+                <strong>Domaine périodique</strong>
+                <span>$x \in [0, 2]$, $U(0, t) = U(2, t)$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Condition initiale</strong>
+                <span>$\rho(x, 0) = 1 + 0.2 \sin(2\pi x)$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Vitesse initiale</strong>
+                <span>$u(x, 0) = 1$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Pression initiale</strong>
+                <span>$p(x, 0) = 2$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Gaz parfait</strong>
+                <span>$\gamma = 1.4$</span>
+            </div>
+        </div>
+
+        <p>
+            La solution exacte est un transport pur de la perturbation à la vitesse $u = 1$ :
+        </p>
+
+        <div class="math-block">
+            \[
+            \rho(x, t) = 1 + 0.2 \sin[2\pi(x - t)], \quad u(x, t) = 1, \quad p(x, t) = 2
+            \]
+            <div class="equation-number">(18)</div>
+        </div>
+
+        <p>
+            Cette configuration reste lisse (pas de formation de choc) et permet de vérifier l'ordre de convergence.
+        </p>
+
+        <div class="result-box">
+            <h4><i class="fas fa-tachometer-alt"></i> Performance de MUSCL-Rusanov</h4>
+            <p>
+                L'ordre de convergence $L^2$ se stabilise autour de $1.6$, très proche de l'ordre $2$ théorique 
+                du schéma MUSCL. La légère dégradation peut être attribuée au limiteur minmod qui réduit localement 
+                l'ordre dans certaines zones. Ces résultats confirment que le schéma est bien implémenté et 
+                atteint la précision attendue.
+            </p>
+        </div>
+
+        <div class="summary-box">
+            <h4><i class="fas fa-clipboard-check"></i> 4.2.3 Bilan des validations</h4>
+            <p>Les validations sur l'advection linéaire et les équations d'Euler confirment que :</p>
+            <ul>
+                <li><i class="fas fa-check"></i> Le schéma de <strong>Rusanov</strong> de premier ordre est robuste et stable, avec une convergence d'ordre 1</li>
+                <li><i class="fas fa-check"></i> Le schéma <strong>MUSCL-Hancock</strong> de second ordre améliore significativement la précision, atteignant un ordre proche de 2 dans les régions lisses</li>
+                <li><i class="fas fa-check"></i> Les schémas capturent correctement les <strong>discontinuités (chocs)</strong> sans oscillations non-physiques</li>
+                <li><i class="fas fa-check"></i> L'implémentation est <strong>validée</strong> et prête pour l'application au modèle de films minces</li>
+            </ul>
+        </div>
+
+        <h3>4.3 Application aux films minces (Liu & Gollub)</h3>
+        
+        <div class="case-study">
+            <h4><i class="fas fa-water"></i> Reproduction expérimentale</h4>
+            <p>
+                Nous reproduisons l'expérience de Liu et Gollub qui étudie la formation d'ondes périodiques 
+                dans un film d'eau s'écoulant sur un plan incliné soumis à des vibrations forcées au bord d'entrée.
+            </p>
+        </div>
+
+        <p><strong>Paramètres physiques :</strong></p>
+        <div class="parameter-grid">
+            <div class="parameter-item">
+                <strong>Gravité</strong>
+                <span>$g = 9.80\ \mathrm{m\cdot s^{-2}}$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Tension de surface</strong>
+                <span>$\sigma = 0.067\ \mathrm{kg\cdot s^{-2}}$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Viscosité cinématique</strong>
+                <span>$\nu = 6.28 \times 10^{-6}\ \mathrm{m^2\cdot s^{-1}}$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Angle d'inclinaison</strong>
+                <span>$\theta = 6.4^\circ$</span>
+            </div>
+        </div>
+
+        <div class="result-box">
+            <h4><i class="fas fa-hashtag"></i> Nombres sans dimension</h4>
+            <div class="parameter-grid">
+                <div class="parameter-item">
+                    <strong>Reynolds</strong>
+                    <span>$\mathrm{Re} = 19.33$</span>
+                </div>
+                <div class="parameter-item">
+                    <strong>Froude</strong>
+                    <span>$F = 0.8476$</span>
+                </div>
+                <div class="parameter-item">
+                    <strong>Weber</strong>
+                    <span>$\mathrm{We} = 0.1858$</span>
+                </div>
+            </div>
+        </div>
+
+        <p><strong>Paramètres numériques :</strong></p>
+        <div class="parameter-grid">
+            <div class="parameter-item">
+                <strong>Nombre de cellules</strong>
+                <span>$N_x = 8000$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Nombre CFL</strong>
+                <span>$\mathrm{CFL} = 0.1$ (système raide)</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Domaine de calcul</strong>
+                <span>$x \in [0, 10]$ (adimensionné)</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Temps final</strong>
+                <span>$t = 5$</span>
+            </div>
+            <div class="parameter-item">
+                <strong>Fréquence testée</strong>
+                <span>$f = 1.5\ \mathrm{Hz}$</span>
+            </div>
+        </div>
+
+        <div class="result-box">
+            <h4><i class="fas fa-chart-area"></i> Résultats obtenus</h4>
+            <p>
+                Nos simulations reproduisent <strong>qualitativement</strong> le comportement périodique 
+                observé expérimentalement. Les ondes se forment progressivement à partir du bord 
+                vibrant et se propagent vers la sortie du domaine. La structure spatiale des ondes 
+                (longueur d'onde, amplitude) est cohérente avec les résultats de référence de 
+                <strong>Dhaouadi et al.</strong>
+            </p>
+            <p>
+                Les <strong>performances de calcul</strong> montrent l'importance de la parallélisation : 
+                environ 45 minutes avec 24 processus MPI pour une simulation qui prendrait plus de 
+                11 heures en séquentiel.
+            </p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Projet CHP : Films minces</h4>
+            <p>Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+            <p>2025–2026 | ENSEIRB-MATMECA, Bordeaux INP</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Liens rapides</h4>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="index.html" style="color: #ddd; text-decoration: none;"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="rapport.html" style="color: #ddd; text-decoration: none;"><i class="fas fa-file-pdf"></i> Rapport PDF</a></li>
+                <li><a href="https://github.com/ilyeshechmi/Projet_Calcul_Parallele" target="_blank" style="color: #ddd; text-decoration: none;"><i class="fab fa-github"></i> Code source</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p><i class="fas fa-envelope"></i> chp.projet@univ-exemple.fr</p>
+            <p><i class="fas fa-calendar"></i> Date de réalisation : Février 2026</p>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2025–2026 Projet CHP - Tous droits réservés</p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Projet CHP : Films minces - Accueil</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>Projet CHP : Simulation numérique de films minces</h1>
+        <p class="subtitle">Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+    </div>
+    <nav>
+        <a href="index.html" class="active"><i class="fas fa-home"></i> Accueil</a>
+        <a href="contexte.html"><i class="fas fa-book"></i> Contexte</a>
+        <a href="methodes.html"><i class="fas fa-calculator"></i> Méthodes numériques</a>
+        <a href="resultats.html"><i class="fas fa-chart-line"></i> Résultats</a>
+        <a href="parallele.html"><i class="fas fa-microchip"></i> Parallélisation</a>
+        <a href="film.html"><i class="fas fa-water"></i> Application films minces</a>
+        <a href="conclusion.html"><i class="fas fa-flag-checkered"></i> Conclusion</a>
+        <a href="rapport.html"><i class="fas fa-file-pdf"></i> Rapport PDF</a>
+    </nav>
+</header>
+
+<main>
+    <div class="hero-section">
+        <div class="hero-content">
+            <h2>Simulation haute performance d'écoulements de films minces</h2>
+            <p>Développement d'un solveur numérique parallèle pour l'étude du givrage aéronautique</p>
+            <div class="hero-buttons">
+                <a href="https://github.com/ilyeshechmi/Projet_Calcul_Parallele" class="btn btn-git" target="_blank">
+                    <i class="fab fa-github"></i> Code source sur GitHub
+                </a>
+                <a href="rapport.html" class="btn btn-report">
+                    <i class="fas fa-download"></i> Télécharger le rapport
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="images/photo_aile.png" alt="Schéma d'écoulement de film mince" style="width: 100%; border-radius: 8px;">
+        </div>
+    </div>
+
+    <!-- =========================
+         Équipe du projet (déplacée ici)
+         ========================= -->
+    <div class="team-section">
+        <h2><i class="fas fa-users"></i> Équipe du projet</h2>
+        
+        <div class="team-container">
+            <div class="team-card">
+                <div class="team-role">Auteurs</div>
+                <div class="team-members">
+                    <div class="member">
+                        <div class="member-icon"><i class="fas fa-user-graduate"></i></div>
+                        <div class="member-info">
+                            <strong>Ilyes Hechmi</strong>
+                            <span>Étudiant ENSEIRB-MATMECA</span>
+                        </div>
+                    </div>
+                    <div class="member">
+                        <div class="member-icon"><i class="fas fa-user-graduate"></i></div>
+                        <div class="member-info">
+                            <strong>Younoussa Idjabou</strong>
+                            <span>Étudiant ENSEIRB-MATMECA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-role">Encadrants</div>
+                <div class="team-members">
+                    <div class="member">
+                        <div class="member-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div class="member-info">
+                            <strong>Héloïse Beaugendre</strong>
+                            <span>Enseignante-chercheuse</span>
+                        </div>
+                    </div>
+                    <div class="member">
+                        <div class="member-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div class="member-info">
+                            <strong>Firas Dhaouadi</strong>
+                            <span>Maître de conférences</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-role">Institution</div>
+                <div class="team-members">
+                    <div class="member">
+                        <div class="member-icon"><i class="fas fa-university"></i></div>
+                        <div class="member-info">
+                            <strong>ENSEIRB-MATMECA</strong>
+                            <span>Bordeaux INP</span>
+                            <span>2025–2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="project-highlights">
+        <div class="highlight-card">
+            <div class="highlight-icon">
+                <i class="fas fa-code"></i>
+            </div>
+            <h3>Code Fortran 90</h3>
+            <p>Solveur numérique avec schémas volumes finis (Rusanov, MUSCL-Hancock)</p>
+        </div>
+        <div class="highlight-card">
+            <div class="highlight-icon">
+                <i class="fas fa-network-wired"></i>
+            </div>
+            <h3>Parallélisation MPI</h3>
+            <p>Scalabilité jusqu'à 24 cœurs avec efficacité &gt; 65%</p>
+        </div>
+        <div class="highlight-card">
+            <div class="highlight-icon">
+                <i class="fas fa-plane"></i>
+            </div>
+            <h3>Application aéronautique</h3>
+            <p>Modélisation du givre de ruissellement (runback icing)</p>
+        </div>
+        <div class="highlight-card">
+            <div class="highlight-icon">
+                <i class="fas fa-chart-bar"></i>
+            </div>
+            <h3>Validation numérique</h3>
+            <p>Comparaison avec solutions exactes et données expérimentales</p>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2><i class="fas fa-info-circle"></i> Contexte du projet</h2>
+        
+        <div class="context-card">
+            <div class="context-icon">
+                <i class="fas fa-snowflake"></i>
+            </div>
+            <div class="context-text">
+                <h3>Problématique du givrage aéronautique</h3>
+                <p>
+                    Le givrage en vol représente l'un des défis majeurs de la sécurité aéronautique moderne.
+                    Lorsqu'un aéronef traverse des nuages froids contenant des gouttelettes d'eau en surfusion, 
+                    celles-ci peuvent impacter les surfaces de l'appareil, notamment le bord d'attaque des ailes, 
+                    et geler instantanément. Ce phénomène peut entraîner la formation de glace (givre) qui modifie 
+                    profondément l'aérodynamique de l'avion : diminution de la portance, augmentation de la traînée, 
+                    et risque de décrochage prématuré.
+                </p>
+            </div>
+        </div>
+
+        <div class="context-card">
+            <div class="context-icon">
+                <i class="fas fa-water"></i>
+            </div>
+            <div class="context-text">
+                <h3>Film mince et givre de ruissellement</h3>
+                <p>
+                    Au-delà du givrage immédiat, un phénomène plus insidieux peut se produire : les gouttelettes 
+                    d'eau peuvent rester à l'état liquide après l'impact et former un film mince qui s'écoule le 
+                    long de la surface de l'aile sous l'effet de la gravité et des forces aérodynamiques. Ce film 
+                    liquide peut ensuite regeler en aval des zones protégées par les systèmes antigivrage, créant 
+                    ainsi du <strong>givre de ruissellement (runback icing)</strong>.
+                </p>
+            </div>
+        </div>
+
+        <div class="context-card">
+            <div class="context-icon">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <div class="context-text">
+                <h3>Modélisation physique</h3>
+                <p>
+                    D'un point de vue physique, ces écoulements sont caractérisés par une épaisseur très faible 
+                    (de l'ordre du micromètre au millimètre) comparée à leur extension longitudinale. Ils sont 
+                    gouvernés par un équilibre complexe entre plusieurs forces : la gravité qui entraîne le fluide, 
+                    la viscosité qui dissipe l'énergie, et la tension de surface qui tend à minimiser l'interface 
+                    liquide-air. La modélisation mathématique repose sur des équations de type <strong>Saint-Venant</strong>, 
+                    dérivées des équations de Navier-Stokes.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2><i class="fas fa-bullseye"></i> Objectifs du projet</h2>
+        
+        <div class="objectives-grid">
+            <div class="objective-item">
+                <div class="objective-number">1</div>
+                <h4>Implémentation numérique</h4>
+                <p>Développer des méthodes volumes finis robustes pour résoudre les systèmes hyperboliques de lois de conservation</p>
+            </div>
+            <div class="objective-item">
+                <div class="objective-number">2</div>
+                <h4>Validation académique</h4>
+                <p>Tester et valider les schémas sur des cas tests (advection linéaire, équations d'Euler 1D)</p>
+            </div>
+            <div class="objective-item">
+                <div class="objective-number">3</div>
+                <h4>Application physique</h4>
+                <p>Appliquer au modèle de Saint-Venant pour films minces avec effets de viscosité et tension de surface</p>
+            </div>
+            <div class="objective-item">
+                <div class="objective-number">4</div>
+                <h4>Parallélisation MPI</h4>
+                <p>Paralléliser le code avec MPI pour traiter des problèmes de grande taille</p>
+            </div>
+            <div class="objective-item">
+                <div class="objective-number">5</div>
+                <h4>Validation expérimentale</h4>
+                <p>Comparer les résultats avec des solutions de référence de la littérature</p>
+            </div>
+            <div class="objective-item">
+                <div class="objective-number">6</div>
+                <h4>Performance HPC</h4>
+                <p>Analyser la scalabilité et optimiser les performances sur la plateforme PlaFRIM</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2><i class="fas fa-sitemap"></i> Organisation du projet</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">Sections 1-2</div>
+                <div class="timeline-content">
+                    <h4>Introduction et cadre théorique</h4>
+                    <p>Problématique du givrage aéronautique et présentation des équations gouvernantes</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Sections 3-4</div>
+                <div class="timeline-content">
+                    <h4>Méthodes et validation</h4>
+                    <p>Schémas numériques (Rusanov, MUSCL-Hancock) et validation sur cas tests académiques</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Section 5</div>
+                <div class="timeline-content">
+                    <h4>Parallélisation MPI</h4>
+                    <p>Stratégie de décomposition de domaine et analyse de performance</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Section 6</div>
+                <div class="timeline-content">
+                    <h4>Application aux films minces</h4>
+                    <p>Reproduction du cas expérimental de Liu et Gollub</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Section 7</div>
+                <div class="timeline-content">
+                    <h4>Conclusion et perspectives</h4>
+                    <p>Bilan du travail réalisé et voies d'amélioration futures</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="repository-section">
+        <div class="repo-card">
+            <div class="repo-header">
+                <i class="fab fa-github fa-2x"></i>
+                <h3>Dépôt Git du projet</h3>
+            </div>
+            <p>Le code source complet du projet est disponible sur GitHub :</p>
+            <div class="repo-link">
+                <code>git@github.com:ilyeshechmi/Projet_Calcul_Parallele.git</code>
+                <a href="https://github.com/ilyeshechmi/Projet_Calcul_Parallele" class="btn btn-git-small" target="_blank">
+                    <i class="fab fa-github"></i> Accéder au dépôt
+                </a>
+            </div>
+            <div class="repo-features">
+                <div class="repo-feature">
+                    <i class="fas fa-code-branch"></i>
+                    <span>Code Fortran 90</span>
+                </div>
+                <div class="repo-feature">
+                    <i class="fas fa-file-code"></i>
+                    <span>Scripts Python</span>
+                </div>
+                <div class="repo-feature">
+                    <i class="fas fa-cogs"></i>
+                    <span>Makefiles</span>
+                </div>
+                <div class="repo-feature">
+                    <i class="fas fa-book"></i>
+                    <span>Documentation</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Projet CHP : Films minces</h4>
+            <p>Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+            <p>2025–2026 | ENSEIRB-MATMECA, Bordeaux INP</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Liens rapides</h4>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="rapport.html"><i class="fas fa-file-pdf"></i> Rapport PDF</a></li>
+                <li><a href="https://github.com/ilyeshechmi/Projet_Calcul_Parallele" target="_blank"><i class="fab fa-github"></i> Code source</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p><i class="fas fa-envelope"></i> chp.projet@univ-exemple.fr</p>
+            <p><i class="fas fa-calendar"></i> Date de réalisation : Février 2026</p>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2025–2026 Projet CHP - Tous droits réservés</p>
+    </div>
+</footer>
+
+<style>
+    /* Styles pour la page d'accueil améliorée */
+    :root {
+        --primary-color: #0f4c75;
+        --secondary-color: #3282b8;
+        --accent-color: #1b6ca8;
+        --light-color: #f8f9fa;
+        --dark-color: #343a40;
+        --success-color: #28a745;
+        --warning-color: #ffc107;
+        --danger-color: #dc3545;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f7fa;
+        color: #333;
+    }
+    
+    .header-content {
+        text-align: center;
+        padding: 20px 0 10px;
+        background: linear-gradient(135deg, #0f4c75 0%, #1b6ca8 100%);
+        color: white;
+    }
+    
+    .header-content h1 {
+        margin: 0;
+        font-size: 2.2rem;
+        font-weight: 600;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-top: 5px;
+        font-style: italic;
+    }
+    
+    nav {
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: center;
+        padding: 0 20px;
+    }
+    
+    nav a {
+        padding: 15px 20px;
+        text-decoration: none;
+        color: var(--dark-color);
+        font-weight: 500;
+        transition: all 0.3s;
+        border-bottom: 3px solid transparent;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    nav a:hover, nav a.active {
+        color: var(--primary-color);
+        border-bottom: 3px solid var(--primary-color);
+        background-color: #f0f7ff;
+    }
+    
+    .hero-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 40px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 0 0 20px 20px;
+        margin-bottom: 40px;
+    }
+    
+    .hero-content {
+        flex: 1;
+        padding-right: 40px;
+    }
+    
+    .hero-content h2 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+    }
+    
+    .hero-content p {
+        font-size: 1.2rem;
+        color: var(--dark-color);
+        margin-bottom: 25px;
+    }
+    
+    .hero-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .btn {
+        padding: 12px 25px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s;
+    }
+    
+    .btn-git {
+        background-color: #24292e;
+        color: white;
+    }
+    
+    .btn-git:hover {
+        background-color: #444d56;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .btn-report {
+        background-color: var(--primary-color);
+        color: white;
+    }
+    
+    .btn-report:hover {
+        background-color: var(--secondary-color);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .hero-image {
+        flex: 1;
+        max-width: 500px;
+    }
+    
+    .project-highlights {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin: 40px 0;
+        padding: 0 20px;
+    }
+    
+    .highlight-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        transition: transform 0.3s;
+    }
+    
+    .highlight-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .highlight-icon {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+    }
+    
+    .highlight-card h3 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+    
+    .content-section {
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        margin: 30px 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .content-section h2 {
+        color: var(--primary-color);
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .context-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary-color);
+    }
+    
+    .context-icon {
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        min-width: 50px;
+    }
+    
+    .context-text h3 {
+        color: var(--primary-color);
+        margin-top: 0;
+    }
+    
+    .objectives-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+    
+    .objective-item {
+        background: #f0f7ff;
+        border-radius: 8px;
+        padding: 20px;
+        position: relative;
+        border: 1px solid #d1e7ff;
+    }
+    
+    .objective-number {
+        position: absolute;
+        top: -15px;
+        left: -15px;
+        background: var(--primary-color);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+    
+    .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 30px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--primary-color);
+    }
+    
+    .timeline-item {
+        display: flex;
+        margin-bottom: 30px;
+        position: relative;
+    }
+    
+    .timeline-date {
+        min-width: 100px;
+        background: var(--primary-color);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        text-align: center;
+        font-weight: 600;
+        margin-right: 20px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .timeline-content {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        flex: 1;
+        border-left: 3px solid var(--primary-color);
+    }
+    
+    .team-section {
+        background: linear-gradient(135deg, #f0f7ff 0%, #e1f0ff 100%);
+        padding: 40px;
+        border-radius: 10px;
+        margin: 40px 20px;
+    }
+    
+    .team-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    
+    .team-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .team-role {
+        font-size: 1.2rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f7ff;
+    }
+    
+    .team-members {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .member {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .member-icon {
+        width: 50px;
+        height: 50px;
+        background: #f0f7ff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--primary-color);
+    }
+    
+    .member-info {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .member-info span {
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    .repository-section {
+        margin: 40px 20px;
+    }
+    
+    .repo-card {
+        background: linear-gradient(135deg, #24292e 0%, #343a40 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .repo-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .repo-link {
+        background: rgba(255,255,255,0.1);
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .repo-link code {
+        background: rgba(0,0,0,0.3);
+        padding: 10px 15px;
+        border-radius: 5px;
+        font-family: monospace;
+        flex: 1;
+        min-width: 300px;
+    }
+    
+    .btn-git-small {
+        background: white;
+        color: #24292e;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-weight: 600;
+    }
+    
+    .btn-git-small:hover {
+        background: #f8f9fa;
+        transform: translateY(-2px);
+    }
+    
+    .repo-features {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 25px;
+    }
+    
+    .repo-feature {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    footer {
+        background: var(--dark-color);
+        color: white;
+        padding: 40px 20px 20px;
+        margin-top: 60px;
+    }
+    
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 30px;
+    }
+    
+    .footer-section h4 {
+        color: white;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+    }
+    
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .footer-section ul li {
+        margin-bottom: 10px;
+    }
+    
+    .footer-section a {
+        color: #ddd;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 0.3s;
+    }
+    
+    .footer-section a:hover {
+        color: white;
+    }
+    
+    .footer-bottom {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        color: #aaa;
+        font-size: 0.9rem;
+    }
+    
+    @media (max-width: 768px) {
+        .hero-section {
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .hero-content {
+            padding-right: 0;
+            margin-bottom: 30px;
+        }
+        
+        .hero-content h2 {
+            font-size: 1.8rem;
+        }
+        
+        nav {
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            flex: 1;
+            min-width: 120px;
+            justify-content: center;
+        }
+        
+        .project-highlights {
+            grid-template-columns: 1fr;
+        }
+        
+        .objectives-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .timeline::before {
+            left: 20px;
+        }
+        
+        .timeline-date {
+            min-width: 80px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+</body>
+</html>

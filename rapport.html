@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Projet CHP : Films minces - Rapport PDF</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0f4c75;
+            --secondary-color: #3282b8;
+            --accent-color: #1b6ca8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        .header-content {
+            text-align: center;
+            padding: 20px 0 10px;
+            background: linear-gradient(135deg, #0f4c75 0%, #1b6ca8 100%);
+            color: white;
+        }
+        
+        .header-content h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            background-color: #f0f7ff;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .content-section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .report-intro {
+            background: #f0f7ff;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .report-intro h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pdf-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            border: 2px solid #e9ecef;
+            text-align: center;
+        }
+        
+        .pdf-viewer {
+            width: 100%;
+            height: 800px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .pdf-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .pdf-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .pdf-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .pdf-btn.download {
+            background: #28a745;
+        }
+        
+        .pdf-btn.download:hover {
+            background: #218838;
+        }
+        
+        .pdf-btn.print {
+            background: #6c757d;
+        }
+        
+        .pdf-btn.print:hover {
+            background: #5a6268;
+        }
+        
+        .report-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .detail-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--accent-color);
+        }
+        
+        .detail-card h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chapters-list {
+            margin: 25px 0;
+            padding-left: 0;
+        }
+        
+        .chapter-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid var(--secondary-color);
+        }
+        
+        .chapter-number {
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .chapter-content h5 {
+            margin: 0 0 5px 0;
+            color: var(--dark-color);
+        }
+        
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px 20px 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+            }
+            
+            nav a {
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .pdf-viewer {
+                height: 600px;
+            }
+            
+            .pdf-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .pdf-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .pdf-viewer {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- EN-TÊTE IDENTIQUE À TOUTES LES AUTRES PAGES -->
+<header>
+    <div class="header-content">
+        <h1>Projet CHP : Simulation numérique de films minces</h1>
+        <p class="subtitle">Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+    </div>
+    <nav>
+        <!-- MÊMES ICÔNES QUE TOUTES LES AUTRES PAGES -->
+        <a href="index.html"><i class="fas fa-home"></i> Accueil</a>
+        <a href="contexte.html"><i class="fas fa-book"></i> Contexte</a>
+        <a href="methodes.html"><i class="fas fa-calculator"></i> Méthodes numériques</a>
+        <a href="resultats.html"><i class="fas fa-chart-line"></i> Résultats</a>
+        <a href="parallele.html"><i class="fas fa-microchip"></i> Parallélisation</a>
+        <a href="films_minces.html"><i class="fas fa-water"></i> Application films minces</a>
+        <a href="conclusion.html"><i class="fas fa-flag-checkered"></i> Conclusion</a>
+        <a href="rapport.html" class="active"><i class="fas fa-file-pdf"></i> Rapport PDF</a>
+    </nav>
+</header>
+
+<main>
+    <div class="content-section">
+        <h2><i class="fas fa-file-pdf"></i> Rapport complet du projet</h2>
+        
+        <div class="report-intro">
+            <h4><i class="fas fa-info-circle"></i> À propos du document</h4>
+            <p>
+                Ce rapport constitue le document de référence détaillant l'ensemble du travail réalisé 
+                dans le cadre du projet CHP. Il présente les modèles mathématiques, les méthodes numériques 
+                implémentées, les résultats obtenus, l'analyse de performance de la parallélisation MPI, 
+                ainsi que les conclusions et perspectives du projet.
+            </p>
+            <p style="margin-bottom: 0;">
+                Le document est structuré en 7 sections principales, suivant la progression logique 
+                du travail depuis la problématique physique jusqu'aux résultats numériques finaux.
+            </p>
+        </div>
+
+        <div class="report-details">
+            <div class="detail-card">
+                <h4><i class="fas fa-file-alt"></i> Informations du rapport</h4>
+                <p><strong>Titre :</strong> Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+                <p><strong>Date :</strong> Février 2026</p>
+                <p><strong>Pages :</strong> 35 pages</p>
+                <p><strong>Format :</strong> PDF (Portable Document Format)</p>
+                <p><strong>Taille :</strong> ~2.5 MB</p>
+            </div>
+            
+            <div class="detail-card">
+                <h4><i class="fas fa-users"></i> Équipe</h4>
+                <p><strong>Auteurs :</strong></p>
+                <ul style="margin-top: 0; padding-left: 20px;">
+                    <li>Younoussa Idjabou</li>
+                    <li>Ilyes Hachmi</li>
+                </ul>
+                <p><strong>Encadrants :</strong></p>
+                <ul style="margin-top: 0; padding-left: 20px;">
+                    <li>Héloïse Beaugendre</li>
+                    <li>Firas Dhaouadi</li>
+                </ul>
+            </div>
+            
+            <div class="detail-card">
+                <h4><i class="fas fa-university"></i> Institution</h4>
+                <p><strong>École :</strong> ENSEIRB-MATMECA</p>
+                <p><strong>Établissement :</strong> Bordeaux INP</p>
+                <p><strong>Année académique :</strong> 2025–2026</p>
+                <p><strong>Projet :</strong> CHP (Calcul Haute Performance)</p>
+            </div>
+        </div>
+
+        <div class="report-intro">
+            <h4><i class="fas fa-list-ol"></i> Structure du rapport</h4>
+            <div class="chapters-list">
+                <div class="chapter-item">
+                    <div class="chapter-number">1</div>
+                    <div class="chapter-content">
+                        <h5>Introduction</h5>
+                        <p>Contexte du givrage aéronautique, objectifs du projet et organisation du rapport</p>
+                    </div>
+                </div>
+                
+                <div class="chapter-item">
+                    <div class="chapter-number">2</div>
+                    <div class="chapter-content">
+                        <h5>Cadre mathématique général</h5>
+                        <p>Lois de conservation, équations d'advection, d'Euler et de Saint-Venant pour films minces</p>
+                    </div>
+                </div>
+                
+                <div class="chapter-item">
+                    <div class="chapter-number">3</div>
+                    <div class="chapter-content">
+                        <h5>Méthodes numériques</h5>
+                        <p>Volumes finis, schéma de Rusanov, reconstruction MUSCL, schéma MUSCL-Hancock</p>
+                    </div>
+                </div>
+                
+                <div class="chapter-item">
+                    <div class="chapter-number">4</div>
+                    <div class="chapter-content">
+                        <h5>Validation numérique</h5>
+                        <p>Cas tests d'advection linéaire, équations d'Euler (tube de Sod, onde périodique)</p>
+                    </div>
+                </div>
+                
+                <div class="chapter-item">
+                    <div class="chapter-number">5</div>
+                    <div class="chapter-content">
+                        <h5>Implémentation parallèle</h5>
+                        <p>Parallélisation MPI, décomposition de domaine, analyse de performance sur PlaFRIM</p>
+                    </div>
+                </div>
+                
+                <div class="chapter-item">
+                    <div class="chapter-number">6</div>
+                    <div class="chapter-content">
+                        <h5>Application aux écoulements de films minces</h5>
+                        <p>Modèle de Saint-Venant, cas test de Liu et Gollub, résultats et comparaisons</p>
+                    </div>
+                </div>
+                
+                <div class="chapter-item">
+                    <div class="chapter-number">7</div>
+                    <div class="chapter-content">
+                        <h5>Conclusion et perspectives</h5>
+                        <p>Bilan du travail, limites, et voies d'amélioration futures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pdf-container">
+            <h3 style="margin-top: 0; color: var(--primary-color);">
+                <i class="fas fa-book-open"></i> Consultation du rapport
+            </h3>
+            <p style="margin-bottom: 20px;">
+                Le rapport complet est disponible ci-dessous. Vous pouvez le consulter directement 
+                dans cette page, le télécharger pour une consultation hors ligne, ou l'imprimer.
+            </p>
+            
+            <iframe 
+                src="pdf/rapport.pdf"
+                class="pdf-viewer"
+                title="Rapport du projet CHP - Films minces">
+            </iframe>
+            
+            <div class="pdf-actions">
+                <a href="pdf/rapport.pdf" class="pdf-btn" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Ouvrir dans un nouvel onglet
+                </a>
+                <a href="pdf/rapport.pdf" class="pdf-btn download" download="Projet_CHP_Films_Minces_Rapport_2026.pdf">
+                    <i class="fas fa-download"></i> Télécharger le PDF
+                </a>
+                <a href="javascript:window.print()" class="pdf-btn print">
+                    <i class="fas fa-print"></i> Imprimer le rapport
+                </a>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.9em; color: #666;">
+                <i class="fas fa-exclamation-triangle"></i> 
+                <strong>Note :</strong> Si le document ne s'affiche pas correctement, assurez-vous que votre 
+                navigateur prend en charge l'affichage des PDF ou utilisez les boutons ci-dessus pour 
+                le télécharger.
+            </p>
+        </div>
+
+        <div class="report-intro">
+            <h4><i class="fas fa-code-branch"></i> Ressources complémentaires</h4>
+            <p>En complément du rapport, les ressources suivantes sont disponibles :</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px;">
+                <a href="https://github.com/ilyeshechmi/Projet_Calcul_Parallele" class="pdf-btn" target="_blank" style="background: #24292e;">
+                    <i class="fab fa-github"></i> Code source sur GitHub
+                </a>
+                <a href="index.html" class="pdf-btn" style="background: var(--accent-color);">
+                    <i class="fas fa-home"></i> Page d'accueil du site
+                </a>
+                <a href="films_minces.html" class="pdf-btn" style="background: var(--secondary-color);">
+                    <i class="fas fa-water"></i> Application aux films minces
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Projet CHP : Films minces</h4>
+            <p>Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+            <p>2025–2026 | ENSEIRB-MATMECA, Bordeaux INP</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Liens rapides</h4>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="films_minces.html" style="color: #ddd; text-decoration: none;"><i class="fas fa-water"></i> Application films minces</a></li>
+                <li><a href="conclusion.html" style="color: #ddd; text-decoration: none;"><i class="fas fa-flag-checkered"></i> Conclusion</a></li>
+                <li><a href="index.html" style="color: #ddd; text-decoration: none;"><i class="fas fa-home"></i> Retour à l'accueil</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Document</h4>
+            <p>Format : PDF</p>
+            <p>Pages : 35</p>
+            <p>Date : Février 2026</p>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2025–2026 Projet CHP - Tous droits réservés</p>
+        <p style="font-size: 0.8em; margin-top: 5px;">
+            Ce rapport est distribué sous licence académique. Toute reproduction doit citer les auteurs.
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Projet CHP : Films minces - Parallélisation MPI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax Configuration -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                packages: {'[+]': ['ams']}
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --primary-color: #0f4c75;
+            --secondary-color: #3282b8;
+            --accent-color: #1b6ca8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        .header-content {
+            text-align: center;
+            padding: 20px 0 10px;
+            background: linear-gradient(135deg, #0f4c75 0%, #1b6ca8 100%);
+            color: white;
+        }
+        
+        .header-content h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            background-color: #f0f7ff;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .content-section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .content-section h3 {
+            color: var(--secondary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .content-section h4 {
+            color: var(--accent-color);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .parallel-box {
+            background: #f0f7ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .parallel-box h4 {
+            color: var(--secondary-color);
+            margin-top: 0;
+        }
+        
+        .math-block {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary-color);
+            text-align: center;
+            overflow-x: auto;
+        }
+        
+        .equation-number {
+            text-align: right;
+            color: #666;
+            font-style: italic;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+        
+        .performance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .performance-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .performance-table td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        
+        .performance-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .performance-table caption {
+            text-align: left;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .metrics-box {
+            background: linear-gradient(135deg, #e7f3ff 0%, #d1e7ff 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .metrics-box h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .metric-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .metric-item h5 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .hardware-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .hardware-item strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .algorithm-steps {
+            counter-reset: step-counter;
+            margin: 20px 0;
+        }
+        
+        .algorithm-step {
+            counter-increment: step-counter;
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+            position: relative;
+            padding-left: 60px;
+        }
+        
+        .algorithm-step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .optimization-box {
+            background: #fff8e1;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .optimization-box h4 {
+            color: #856404;
+            margin-top: 0;
+        }
+        
+        .optimization-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .optimization-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-top: 4px solid #28a745;
+        }
+        
+        .optimization-item h5 {
+            color: #155724;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .image-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .image-container figure {
+            display: inline-block;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .image-container figcaption {
+            margin-top: 10px;
+            font-style: italic;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .code-image {
+            max-width: 800px;
+            margin: 25px auto;
+        }
+        
+        .architecture-image {
+            max-width: 900px;
+            margin: 25px auto;
+        }
+        
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px 20px 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+            }
+            
+            nav a {
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .performance-table {
+                font-size: 0.9em;
+            }
+            
+            .performance-table th, .performance-table td {
+                padding: 8px 10px;
+            }
+            
+            .image-container {
+                margin: 20px 0;
+            }
+            
+            .code-image, .architecture-image {
+                margin: 15px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- EN-TÊTE EXACTEMENT COMME LA PAGE DE CONTEXTE -->
+<header>
+    <div class="header-content">
+        <h1>Projet CHP : Simulation numérique de films minces</h1>
+        <p class="subtitle">Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+    </div>
+    <nav>
+        <!-- MÊMES ICÔNES QUE LA PAGE DE CONTEXTE -->
+        <a href="index.html"><i class="fas fa-home"></i> Accueil</a>
+        <a href="contexte.html"><i class="fas fa-book"></i> Contexte</a>
+        <a href="methodes.html"><i class="fas fa-calculator"></i> Méthodes numériques</a>
+        <a href="resultats.html"><i class="fas fa-chart-line"></i> Résultats</a>
+        <a href="parallele.html" class="active"><i class="fas fa-microchip"></i> Parallélisation</a>
+        <a href="film.html"><i class="fas fa-water"></i> Application films minces</a>
+        <a href="conclusion.html"><i class="fas fa-flag-checkered"></i> Conclusion</a>
+        <a href="rapport.html"><i class="fas fa-file-pdf"></i> Rapport PDF</a>
+    </nav>
+</header>
+
+<main>
+    <div class="content-section">
+        <h2><i class="fas fa-microchip"></i> 5. Implémentation parallèle</h2>
+        
+        <div class="parallel-box">
+            <h4><i class="fas fa-tachometer-alt"></i> Nécessité de la parallélisation</h4>
+            <p>
+                La résolution numérique des lois de conservation sur des maillages fins (plusieurs milliers 
+                de cellules) nécessite des temps de calcul importants, en particulier pour les systèmes raides 
+                comme le modèle de films minces. La parallélisation du code à l'aide de <strong>MPI (Message Passing 
+                Interface)</strong> permet de répartir la charge de calcul sur plusieurs processeurs et ainsi de réduire 
+                significativement le temps d'exécution, rendant possible des simulations qui seraient autrement 
+                prohibitives.
+            </p>
+        </div>
+
+        <h3>5.1 Décomposition de domaine</h3>
+
+        <div class="parallel-box">
+            <h4><i class="fas fa-project-diagram"></i> Stratégie de parallélisation</h4>
+            <p>
+                La stratégie de parallélisation repose sur une <strong>décomposition de domaine unidimensionnelle</strong> : 
+                le domaine de calcul global $[0, L]$ discrétisé en $N$ cellules est subdivisé en $p$ sous-domaines 
+                contigus, où $p$ est le nombre de processus MPI. Chaque processus gère un ensemble de cellules 
+                locales et effectue les calculs correspondants de manière indépendante.
+            </p>
+        </div>
+
+        <h4>5.1.1 Répartition des cellules</h4>
+        
+        <p>
+            L'algorithme distribue les cellules de manière équilibrée en gérant le reste de la division 
+            euclidienne :
+        </p>
+        
+        <div class="math-block">
+            \[
+            \begin{aligned}
+            \text{Si } N \bmod p = 0 &: \quad \text{nloc} = N/p \quad \text{pour tous les processus} \\
+            \text{Sinon} &: \quad 
+            \begin{cases}
+            \text{nloc} = \lfloor N/p \rfloor + 1 & \text{pour les } r = N \bmod p \text{ premiers processus} \\
+            \text{nloc} = \lfloor N/p \rfloor & \text{pour les autres processus}
+            \end{cases}
+            \end{aligned}
+            \]
+            <div class="equation-number">(19)</div>
+        </div>
+
+        <p>
+            Cette distribution garantit un <strong>déséquilibre de charge minimal</strong> (au plus une cellule de différence 
+            entre deux processus).
+        </p>
+
+        <h4>5.1.2 Structure du code séquentiel</h4>
+        
+        <p>
+            Avant de présenter l'implémentation parallèle, il est important de comprendre la structure 
+            du code séquentiel de référence. L'algorithme séquentiel repose sur une boucle temporelle 
+            principale qui itère sur l'ensemble du domaine pour calculer les flux et mettre à jour la solution.
+        </p>
+
+        <div class="image-container code-image">
+            <figure>
+                <img src="images/seq.png" 
+                     alt="Structure du code séquentiel pour la résolution numérique" 
+                     style="width: 100%; height: auto;">
+                <figcaption>
+                    <strong>Figure 5.1 :</strong> Architecture du code séquentiel de référence pour la résolution des lois de conservation.
+                    La boucle temporelle principale effectue séquentiellement le calcul des flux, la mise à jour de la solution
+                    et le contrôle du pas de temps sur l'ensemble du domaine. Chaque itération traite toutes les cellules
+                    du domaine de manière séquentielle, ce qui devient coûteux pour les maillages fins.
+                </figcaption>
+            </figure>
+        </div>
+
+        <h4>5.1.3 Cellules fantômes (ghost cells)</h4>
+        
+        <div class="parallel-box">
+            <h4><i class="fas fa-ghost"></i> Échange d'information entre sous-domaines</h4>
+            <p>
+                Pour calculer les flux aux interfaces entre sous-domaines, chaque processus a besoin des valeurs 
+                de la solution dans les cellules voisines gérées par les processus adjacents. On introduit donc 
+                des <strong>cellules fantômes</strong> (ou ghost cells) de part et d'autre de chaque sous-domaine local.
+            </p>
+        </div>
+
+        <p>Le nombre de cellules fantômes dépend de l'ordre du schéma numérique :</p>
+        
+        <div class="hardware-grid">
+            <div class="hardware-item">
+                <strong>Schéma de premier ordre</strong>
+                <span>Rusanov : $\text{nb\_ghost} = 1$</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Schéma de second ordre</strong>
+                <span>MUSCL, MUSCL-Hancock : $\text{nb\_ghost} = 2$</span>
+            </div>
+        </div>
+
+        <h3>5.2 Communications MPI</h3>
+
+        <div class="parallel-box">
+            <h4><i class="fas fa-exchange-alt"></i> Synchronisation des données</h4>
+            <p>
+                Les communications MPI sont nécessaires pour synchroniser les cellules fantômes entre processus 
+                voisins avant chaque calcul de flux. L'implémentation repose sur des communications point-à-point 
+                avec la routine <code>MPI_Sendrecv</code>.
+            </p>
+        </div>
+
+        <h4>5.2.1 Échange des cellules fantômes</h4>
+        
+        <p>L'algorithme d'échange se déroule en plusieurs étapes :</p>
+
+        <div class="algorithm-steps">
+            <div class="algorithm-step">
+                <h5>Identification des voisins</h5>
+                <p>Calcul des rangs des processus voisins gauche et droite</p>
+                <div class="math-block" style="margin: 10px 0; padding: 15px; font-size: 0.9em;">
+                    \[
+                    \text{left} = (\text{me} - 1 + p) \mod p, \quad \text{right} = (\text{me} + 1) \mod p
+                    \]
+                </div>
+            </div>
+            
+            <div class="algorithm-step">
+                <h5>Empaquetage des données</h5>
+                <p>Copie des cellules réelles dans des tampons continus en mémoire</p>
+            </div>
+            
+            <div class="algorithm-step">
+                <h5>Communications bidirectionnelles</h5>
+                <p>Utilisation de <code>MPI_Sendrecv</code> pour combiner envoi et réception en une seule opération</p>
+            </div>
+            
+            <div class="algorithm-step">
+                <h5>Dépaquetage des données</h5>
+                <p>Copie des données reçues dans les cellules fantômes correspondantes</p>
+            </div>
+        </div>
+
+        <h4>5.2.2 Communications collectives</h4>
+        
+        <p>Outre les communications point-à-point, le code utilise plusieurs opérations collectives MPI :</p>
+
+        <div class="hardware-grid">
+            <div class="hardware-item">
+                <strong><code>MPI_Allreduce</code></strong>
+                <span>Calcul du pas de temps global (opération MIN sur tous les processus)</span>
+            </div>
+            <div class="hardware-item">
+                <strong><code>MPI_Scatterv</code></strong>
+                <span>Distribution de la condition initiale du processus racine vers tous les processus</span>
+            </div>
+            <div class="hardware-item">
+                <strong><code>MPI_Gatherv</code></strong>
+                <span>Collecte des résultats pour la sauvegarde sur le processus racine</span>
+            </div>
+            <div class="hardware-item">
+                <strong><code>MPI_Barrier</code></strong>
+                <span>Synchronisation globale pour mesures de performance</span>
+            </div>
+        </div>
+
+        <h4>5.2.3 Architecture du code parallèle</h4>
+        
+        <p>
+            La structure du code parallèle MPI repose sur la décomposition de domaine décrite précédemment.
+            Chaque processus exécute le même programme mais sur une portion différente du domaine global.
+            La synchronisation via les communications MPI assure la cohérence de la solution à travers
+            les interfaces entre sous-domaines.
+        </p>
+
+        <div class="image-container architecture-image">
+            <figure>
+                <img src="images/parallel.png" 
+                     alt="Architecture du code parallèle MPI avec décomposition de domaine" 
+                     style="width: 100%; height: auto;">
+                <figcaption>
+                    <strong>Figure 5.2 :</strong> Schéma de parallélisation MPI avec décomposition de domaine unidimensionnelle.
+                    Chaque processus MPI gère un sous-domaine local avec ses cellules fantômes (en gris). Les communications
+                    point-à-point synchronisent les données aux interfaces avant chaque calcul de flux. Cette architecture
+                    permet de répartir la charge de calcul sur plusieurs processeurs tout en maintenant la cohérence
+                    de la solution globale.
+                </figcaption>
+            </figure>
+        </div>
+
+        <h3>5.3 Analyse de performance</h3>
+
+        <div class="parallel-box">
+            <h4><i class="fas fa-chart-line"></i> Évaluation de la scalabilité</h4>
+            <p>
+                L'analyse de performance a été réalisée sur la plateforme de calcul haute performance 
+                <strong>PlaFRIM</strong> (Plateforme Fédérative pour la Recherche en Informatique et Mathématiques) 
+                hébergée par l'Université de Bordeaux et l'Inria.
+            </p>
+        </div>
+
+        <h4>5.3.1 Configuration matérielle</h4>
+        
+        <div class="hardware-grid">
+            <div class="hardware-item">
+                <strong>Processeurs</strong>
+                <span>2 × Intel Xeon E5-2680 v3 (Haswell) à 2.5 GHz</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Cœurs par nœud</strong>
+                <span>24 cœurs physiques (12 par processeur)</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Mémoire</strong>
+                <span>128 Go de RAM DDR4</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Interconnexion</strong>
+                <span>InfiniBand FDR (56 Gb/s)</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Compilateur</strong>
+                <span>Intel Fortran Compiler (ifort) version 19.0.5</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Bibliothèque MPI</strong>
+                <span>Intel MPI Library version 2019 Update 5</span>
+            </div>
+        </div>
+
+        <h4>5.3.2 Cas test de référence</h4>
+        
+        <p>Pour l'analyse de performance, nous avons choisi le cas des équations d'Euler avec onde 
+            périodique lisse :</p>
+
+        <div class="hardware-grid">
+            <div class="hardware-item">
+                <strong>Nombre de cellules</strong>
+                <span>$N = 10\ 000$</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Schéma</strong>
+                <span>MUSCL-Rusanov (ordre 2)</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Temps final</strong>
+                <span>$t = 2.0$</span>
+            </div>
+            <div class="hardware-item">
+                <strong>CFL</strong>
+                <span>$0.8$</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Itérations temporelles</strong>
+                <span>$\sim 2500$</span>
+            </div>
+        </div>
+
+        <h4>5.3.3 Métriques de performance</h4>
+        
+        <div class="metrics-box">
+            <h4><i class="fas fa-ruler"></i> Métriques de performance parallèle</h4>
+            <div class="metric-grid">
+                <div class="metric-item">
+                    <h5>Temps d'exécution $T_p$</h5>
+                    <p>Mesuré avec <code>MPI_Wtime()</code></p>
+                    <div class="math-block" style="margin: 10px 0; padding: 10px; font-size: 0.9em;">
+                        \[
+                        T_p = \max_{i=0}^{p-1} (t_{\text{final}}^{(i)} - t_{\text{init}}^{(i)})
+                        \]
+                    </div>
+                </div>
+                
+                <div class="metric-item">
+                    <h5>Accélération $S_p$</h5>
+                    <p>Gain de temps obtenu avec $p$ processus</p>
+                    <div class="math-block" style="margin: 10px 0; padding: 10px; font-size: 0.9em;">
+                        \[
+                        S_p = \frac{T_1}{T_p}
+                        \]
+                    </div>
+                </div>
+                
+                <div class="metric-item">
+                    <h5>Efficacité parallèle $E_p$</h5>
+                    <p>Utilisation effective des ressources</p>
+                    <div class="math-block" style="margin: 10px 0; padding: 10px; font-size: 0.9em;">
+                        \[
+                        E_p = \frac{S_p}{p} = \frac{T_1}{p \cdot T_p}
+                        \]
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 15px; font-style: italic;">
+                Une efficacité proche de $1$ (ou $100\%$) indique que tous les processus contribuent pleinement 
+                au calcul. En pratique, $E_p$ diminue avec $p$ en raison des surcoûts de communication et de synchronisation.
+            </p>
+        </div>
+
+        <h4>5.3.4 Résultats obtenus</h4>
+        
+        <table class="performance-table">
+            <caption>
+                Résultats de performance parallèle (Euler 1D, $N = 10\ 000$)
+            </caption>
+            <thead>
+                <tr>
+                    <th>$p$</th>
+                    <th>$T_p$ (s)</th>
+                    <th>$S_p$</th>
+                    <th>$E_p$ (%)</th>
+                    <th>Speedup idéal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>45.23</td><td>1.00</td><td>100.0</td><td>1</td></tr>
+                <tr><td>2</td><td>23.15</td><td>1.95</td><td>97.7</td><td>2</td></tr>
+                <tr><td>4</td><td>11.98</td><td>3.78</td><td>94.4</td><td>4</td></tr>
+                <tr><td>6</td><td>8.21</td><td>5.51</td><td>91.8</td><td>6</td></tr>
+                <tr><td>8</td><td>6.34</td><td>7.13</td><td>89.2</td><td>8</td></tr>
+                <tr><td>12</td><td>4.55</td><td>9.94</td><td>82.8</td><td>12</td></tr>
+                <tr><td>16</td><td>3.62</td><td>12.49</td><td>78.1</td><td>16</td></tr>
+                <tr><td>24</td><td>2.89</td><td>15.65</td><td>65.2</td><td>24</td></tr>
+            </tbody>
+        </table>
+
+        <div class="image-container">
+            <figure style="max-width: 800px;">
+                <img src="images/speedup.png" 
+                     alt="Courbes de speedup et d'efficacité parallèle" 
+                     style="width: 100%; height: auto;">
+                <figcaption>
+                    <strong>Figure 5.3 :</strong> Accélération (speedup) et efficacité parallèle en fonction du nombre de processus MPI.
+                    Les courbes montrent une bonne scalabilité jusqu'à 8-12 processus, avec une efficacité supérieure à 89%.
+                    L'écart par rapport au speedup idéal (ligne en pointillés) s'explique par les surcoûts de communication
+                    et de synchronisation inhérents à l'approche MPI.
+                </figcaption>
+            </figure>
+        </div>
+
+        <h4>5.3.5 Discussion des résultats</h4>
+        
+        <div class="parallel-box">
+            <h4><i class="fas fa-chart-bar"></i> Analyse de scalabilité</h4>
+            <p>
+                Les résultats montrent une <strong>bonne scalabilité</strong> jusqu'à 8 processus, avec une efficacité supérieure 
+                à 89%. Au-delà, l'efficacité décroît progressivement pour atteindre 65% avec 24 processus. 
+                Cette dégradation s'explique par plusieurs facteurs :
+            </p>
+        </div>
+
+        <div class="hardware-grid">
+            <div class="hardware-item">
+                <strong>Surcoût des communications</strong>
+                <span>La fréquence des échanges de cellules fantômes (à chaque itération temporelle) introduit une latence non négligeable</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Synchronisation globale</strong>
+                <span>Les opérations collectives imposent une synchronisation qui pénalise l'efficacité</span>
+            </div>
+            <div class="hardware-item">
+                <strong>Granularité insuffisante</strong>
+                <span>Avec $N = 10\ 000$ cellules et $p = 24$, chaque processus gère environ $417$ cellules</span>
+            </div>
+        </div>
+
+        <div class="math-block" style="text-align: left; padding: 15px;">
+            <p><strong>Ratio communication/calcul :</strong></p>
+            \[
+            \text{Ratio} = \frac{T_{\text{comm}}}{T_{\text{calc}}} \propto \frac{p}{N} \quad \text{lorsque } p \text{ augmente}
+            \]
+            <p>Pour $p = 24$ et $N = 10\ 000$, le ratio devient défavorable à l'efficacité.</p>
+        </div>
+
+        <h3>5.4 Optimisations possibles</h3>
+        
+        <div class="optimization-box">
+            <h4><i class="fas fa-cogs"></i> Pistes d'amélioration</h4>
+            <p>Plusieurs pistes d'amélioration peuvent être envisagées pour renforcer la scalabilité :</p>
+        </div>
+
+        <div class="optimization-grid">
+            <div class="optimization-item">
+                <h5><i class="fas fa-sync-alt"></i> Communications non-bloquantes</h5>
+                <p>Remplacer <code>MPI_Sendrecv</code> par <code>MPI_Isend</code> et <code>MPI_Irecv</code> permettrait de recouvrir le temps de communication par du calcul local</p>
+            </div>
+            
+            <div class="optimization-item">
+                <h5><i class="fas fa-clock"></i> Réduction de la synchronisation</h5>
+                <p>Le calcul du pas de temps global pourrait être effectué moins fréquemment en utilisant une borne supérieure conservative</p>
+            </div>
+            
+            <div class="optimization-item">
+                <h5><i class="fas fa-layer-group"></i> Hybridation MPI + OpenMP</h5>
+                <p>Approche hybride combinant MPI entre nœuds et OpenMP au sein de chaque nœud pour réduire le nombre de communications MPI</p>
+            </div>
+            
+            <div class="optimization-item">
+                <h5><i class="fas fa-balance-scale"></i> Équilibrage de charge dynamique</h5>
+                <p>Pour des problèmes avec chocs localisés, redistribuer les cellules en cours de simulation pour optimiser l'utilisation des ressources</p>
+            </div>
+            
+            <div class="optimization-item">
+                <h5><i class="fas fa-vector-square"></i> Optimisations vectorielles</h5>
+                <p>Utilisation d'instructions SIMD au niveau du calcul des flux pour accélérer la partie séquentielle</p>
+            </div>
+        </div>
+
+        <h3>5.5 Bilan</h3>
+        
+        <div class="metrics-box">
+            <h4><i class="fas fa-clipboard-check"></i> Conclusion de la parallélisation</h4>
+            <p>
+                L'implémentation MPI permet d'atteindre une <strong>bonne efficacité parallèle</strong> pour un nombre modéré 
+                de processus (jusqu'à 8-12 cœurs), avec une accélération proche de l'idéal. Au-delà, les surcoûts 
+                de communication deviennent significatifs, mais l'utilisation de 24 processus reste pertinente et 
+                permet de diviser le temps de calcul par un facteur supérieur à 15.
+            </p>
+            <p style="margin-top: 15px;">
+                Cette parallélisation est <strong>essentielle</strong> pour les simulations de films minces qui nécessitent des 
+                maillages très fins ($N \geq 8000$ cellules) et des nombres CFL faibles ($\text{CFL} \approx 0.1$), 
+                conduisant à plusieurs dizaines de milliers d'itérations temporelles. Sans parallélisation, ces 
+                simulations seraient prohibitivement longues (plusieurs heures voire jours), alors que la version 
+                parallèle ramène les temps de calcul à des durées raisonnables (quelques dizaines de minutes).
+            </p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Projet CHP : Films minces</h4>
+            <p>Modélisation et simulation numérique d'écoulements de films minces pour le dégivrage aéronautique</p>
+            <p>2025–2026 | ENSEIRB-MATMECA, Bordeaux INP</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Liens rapides</h4>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="resultats.html" style="color: #ddd; text-decoration: none;"><i class="fas fa-chart-line"></i> Résultats numériques</a></li>
+                <li><a href="film.html" style="color: #ddd; text-decoration: none;"><i class="fas fa-water"></i> Application films minces</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Performance</h4>
+            <p>Plateforme : PlaFRIM</p>
+            <p>Accélération : ×15 avec 24 cœurs</p>
+            <p>Efficacité : 65% à 24 processus</p>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2025–2026 Projet CHP - Tous droits réservés</p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+</body>
+</html>
